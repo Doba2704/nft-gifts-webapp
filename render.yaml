@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: nft-miniapp
+    env: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install && npm run seed
+    startCommand: npm start
+    envVars:
+      - key: ADMIN_TOKEN
+        sync: false   # set in Render UI after deploy
+      - key: ORIGIN
+        sync: false   # will be set to your Render URL after first deploy
+    autoDeploy: true
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

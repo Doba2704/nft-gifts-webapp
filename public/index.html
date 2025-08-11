@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NFT Gift Market — Admin & Viral</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <header>
+    <div style="display:flex; align-items:center; gap:12px">
+      <div class="logo"></div>
+      <div>
+        <h1>NFT Gift Market</h1>
+        <div class="subtitle">Dark • Realtime • Admin Panel • Extras</div>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center">
+      <div class="topbar-balance">Баланс: $ <span id="bal-top">0.00</span></div>
+      <button id="topup" class="topup">Поповнити</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button id="tab-market" class="tab active">🛒 Marketplace</button>
+    <button id="tab-my" class="tab">🎁 My NFTs</button>
+    <button id="tab-sell" class="tab">📈 Sell/List</button>
+    <button id="tab-casino" class="tab">🎲 Casino</button>
+    <button id="tab-admin" class="tab">👑 Admin</button>
+  </nav>
+
+  <section id="screen-market" class="screen visible">
+    <div class="toolbar">
+      <input id="search" class="search" placeholder="Пошук (#ID/рідкість/персонаж)..." />
+      <select id="filter-style"><option value="">Всі стилі</option><option>standard</option><option>gold</option><option>mystic</option></select>
+      <select id="filter-collection"><option value="">Всі колекції</option></select>
+      <select id="sort"><option value="new">Нові</option><option value="trending">Тренд</option><option value="price_asc">Дешеві →</option><option value="price_desc">Дорогі →</option></select>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="grid" class="grid"></div>
+    <div class="pager">
+      <button id="prev">⬅️</button>
+      <span id="page-label">1 / 1</span>
+      <button id="next">➡️</button>
+    </div>
+  </section>
+
+  <section id="screen-my" class="screen">
+    <h2>Мої NFT</h2>
+    <div id="my-grid" class="grid"></div>
+  </section>
+
+  <section id="screen-sell" class="screen">
+    <h2>Sell / List</h2>
+    <div id="sell-grid" class="grid"></div>
+  </section>
+
+  <section id="screen-casino" class="screen"></section>
+
+  <section id="screen-admin" class="screen">
+    <h2>Admin Panel</h2>
+    <div class="toolbar">
+      <input id="adm-token" placeholder="X-Admin-Token" style="flex:1" />
+      <button id="adm-broadcast" class="btn">Broadcast</button>
+      <button id="adm-freeze" class="btn ghost">Freeze Trading</button>
+      <button id="adm-export" class="btn ghost">Export DB</button>
+    </div>
+
+    <h3>Створити NFT</h3>
+    <div class="row">
+      <input id="n-id" placeholder="NFT_ID (optional)" />
+      <input id="n-price" type="number" placeholder="price $" />
+      <input id="n-gif" placeholder="gif_url" style="flex:1" />
+      <button id="n-create" class="btn">Create</button>
+    </div>
+
+    <h3>Масове додавання (JSON-масив)</h3>
+    <textarea id="bulk" rows="6" placeholder='[{"id":"X1","price":99,"gif_url":"https://..."}, ...]'></textarea>
+    <div class="row"><button id="bulk-btn" class="btn">Додати</button></div>
+
+    <h3>Bulk pricing</h3>
+    <div class="row">
+      <input id="bp-collection" placeholder="collection або пусто" />
+      <select id="bp-op"><option value="mul">× множити</option><option value="add">+ додати</option></select>
+      <input id="bp-value" type="number" step="0.01" placeholder="значення" />
+      <button id="bp-btn" class="btn">Застосувати</button>
+    </div>
+
+    <h3>Airdrop код</h3>
+    <div class="row">
+      <input id="air-code" placeholder="CODE" />
+      <input id="air-qty" type="number" value="10" />
+      <input id="air-coll" placeholder="collection (optional)" />
+      <button id="air-btn" class="btn">Створити</button>
+    </div>
+
+    <h3>Дроп (реліз)</h3>
+    <div class="row">
+      <input id="drop-title" placeholder="Назва" />
+      <input id="drop-time" type="datetime-local" />
+      <input id="drop-coll" placeholder="collection (optional)" />
+      <button id="drop-btn" class="btn">Запланувати</button>
+    </div>
+
+    <h3>Reports</h3>
+    <div id="reports" class="panel"></div>
+  </section>
+
+  <div class="feed" id="feed"><h3>Activity</h3></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
